@@ -13,12 +13,12 @@ function generateKeyNew(list: any[], day: string) {
   const [year, month, date] = day.split("-");
   const dayCode = Date.UTC(parseInt(year), parseInt(month) - 1, parseInt(date));
   const SHUFFLE_KEY = process.env.REACT_APP_SHUFFLE_KEY || "1";
-  const key =
-    Math.floor(dayCode / parseInt(SHUFFLE_KEY + shuffleAdjust)) % list.length;
+  const key = Math.floor(dayCode / parseInt(SHUFFLE_KEY + shuffleAdjust)) % list.length;
   return key;
 }
 
 const key = generateKeyNew(countryData, today);
 
 export const answerCountry = countryData[key];
+console.log("Answer country:", answerCountry);
 export const answerName = answerCountry.properties.NAME;
