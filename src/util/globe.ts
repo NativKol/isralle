@@ -14,19 +14,8 @@ export function altitudeFunction(area: number) {
 
 export function findCentre(country: Country) {
   const { bbox } = country;
-  const [lng1, lat1, lng2, lat2] = bbox;
-  const latitude = (lat1 + lat2) / 2;
-  const longitude = (lng1 + lng2) / 2;
-  const path = [
-    new LatLng(lat1, lng1),
-    new LatLng(lat1, lng2),
-    new LatLng(lat2, lng2),
-    new LatLng(lat2, lng1),
-  ];
-  const area = computeArea(path);
-  const areaOoM = Math.log10(area);
-  const altitude = altitudeFunction(areaOoM);
-  return { lat: latitude, lng: longitude, altitude };
+  const [lng1, lat1] = bbox;
+  return { lat: lat1, lng: lng1, altitude: 0.15};
 }
 
 export function turnGlobe(
